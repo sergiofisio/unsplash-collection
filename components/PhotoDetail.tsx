@@ -83,18 +83,18 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-white px-4 text-body font-medium hover:bg-tile"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-body font-medium hover:bg-tile"
           >
-            <Image src="/Plus.svg" alt="" width={14} height={14} />
+            <Image src="/Plus.svg" alt="" width={14} height={14} className="theme-icon" />
             Add to Collection
           </button>
           <button
             type="button"
             onClick={() => void downloadPhoto(photo)}
             disabled={downloading}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-white px-4 text-body font-medium hover:bg-tile disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-body font-medium hover:bg-tile disabled:opacity-60"
           >
-            <Image src="/down-arrow.svg" alt="" width={14} height={14} />
+            <Image src="/down-arrow.svg" alt="" width={14} height={14} className="theme-icon" />
             Download
           </button>
         </div>
@@ -154,7 +154,13 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
                     }}
                     className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-caption font-medium text-muted opacity-100 hover:text-danger disabled:opacity-50 sm:opacity-0 sm:group-hover:opacity-100"
                   >
-                    <Image src="/Remove.svg" alt="" width={12} height={12} />
+                    <Image
+                      src="/Remove.svg"
+                      alt=""
+                      width={12}
+                      height={12}
+                      className="theme-icon"
+                    />
                     Remove
                   </button>
                 </li>

@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="text-muted">The page or resource you requested does not exist.</p>
       <Link
         href="/"
-        className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white"
+        className="rounded-xl bg-foreground px-4 py-2 text-sm font-semibold text-background"
       >
         Go home
       </Link>

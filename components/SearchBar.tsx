@@ -37,7 +37,7 @@ export function SearchBar({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Enter your keywords..."
         aria-label="Search Unsplash images"
-        className={`w-full rounded-full border border-border bg-white text-foreground placeholder:text-muted outline-none transition focus:border-foreground/25 focus:ring-2 focus:ring-foreground/10 ${
+        className={`w-full rounded-full border border-border bg-surface text-foreground placeholder:text-muted outline-none transition focus:border-foreground/25 focus:ring-2 focus:ring-foreground/10 ${
           large
             ? "h-14 px-6 pr-14 text-body-lg shadow-sm sm:h-16"
             : "h-12 px-5 pr-12 text-body"
@@ -48,7 +48,7 @@ export function SearchBar({
         className="absolute right-4 top-1/2 -translate-y-1/2 opacity-60 transition hover:opacity-100"
         aria-label="Submit search"
       >
-        <Image src="/Search.svg" alt="" width={20} height={20} />
+        <Image src="/Search.svg" alt="" width={20} height={20} className="theme-icon" />
       </button>
     </form>
   );

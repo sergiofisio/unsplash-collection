@@ -59,7 +59,7 @@ export function AddToCollectionModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[85vh] w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-xl"
+            className="max-h-[85vh] w-full max-w-md overflow-hidden rounded-2xl bg-surface shadow-xl"
           >
             <div className="space-y-4 p-5">
               <h2
@@ -82,7 +82,7 @@ export function AddToCollectionModal({
                   alt=""
                   width={16}
                   height={16}
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 opacity-50"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 opacity-50 theme-icon"
                 />
               </div>
 
@@ -137,9 +137,9 @@ export function AddToCollectionModal({
                         onClick={() =>
                           void addToCollection(collection.id, photo)
                         }
-                        className="inline-flex items-center gap-1 rounded-lg border border-border bg-white px-3 py-2 text-caption font-semibold opacity-100 hover:bg-white disabled:opacity-50 sm:opacity-0 sm:group-hover:opacity-100"
+                        className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-2 text-caption font-semibold opacity-100 hover:bg-tile disabled:opacity-50 sm:opacity-0 sm:group-hover:opacity-100"
                       >
-                        <Image src="/Plus.svg" alt="" width={12} height={12} />
+                        <Image src="/Plus.svg" alt="" width={12} height={12} className="theme-icon" />
                         Add to Collection
                       </button>
                     </div>

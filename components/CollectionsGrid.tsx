@@ -25,7 +25,7 @@ export function CollectionsGrid({ collections }: CollectionsGridProps) {
           onClick={() => setModalOpen(true)}
           className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-2xl bg-tile text-muted transition hover:bg-border"
         >
-          <Image src="/Plus.svg" alt="" width={24} height={24} />
+          <Image src="/Plus.svg" alt="" width={24} height={24} className="theme-icon" />
           <span className="text-body font-medium">Add new collection</span>
         </button>
       </div>

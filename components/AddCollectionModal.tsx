@@ -65,7 +65,7 @@ export function AddCollectionModal({ open, onClose }: AddCollectionModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-xl"
           >
             <h2 id="add-collection-title" className="text-lg font-semibold">
               Add Collection
