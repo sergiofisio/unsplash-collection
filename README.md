@@ -24,6 +24,7 @@ UnsplashBox lets you search high-resolution Unsplash photos, inspect image detai
 
 - Proxying the Unsplash API from Next.js Route Handlers so the Access Key stays server-side
 - Modeling collections with Prisma + SQLite and exposing a small REST API
+- Managing client state for collections with Zustand
 - Building a responsive masonry search grid and collection cards that match the challenge design
 - Using Motion for lightweight entrance animations on UI surfaces
 
@@ -32,23 +33,25 @@ UnsplashBox lets you search high-resolution Unsplash photos, inspect image detai
 - [Unsplash API documentation](https://unsplash.com/documentation/)
 - [Unsplash API guidelines](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)
 - [Prisma SQLite adapter](https://www.prisma.io/docs/orm/overview/databases/sqlite)
+- [Zustand](https://zustand-demo.pmnd.rs/)
 
 ## Built with
 
 - [Next.js](https://nextjs.org/) (App Router)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
+- [Zustand](https://zustand-demo.pmnd.rs/)
 - [Motion](https://motion.dev/)
 - [Prisma](https://www.prisma.io/) + SQLite
 - Unsplash API
 
 ## Features
 
-- Home search hero with decorative mosaic (desktop)
+- Home search hero with decorative mosaic (desktop) and gradient titles
 - Keyword search (Enter) with masonry results and pagination
 - Photo detail page: author, publish date, add/remove collections, download
 - Collections list and collection detail pages
-- Custom collections API backed by SQLite
+- Custom collections API backed by SQLite (key never exposed on the client)
 
 ## Getting started
 

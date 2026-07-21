@@ -2,17 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { AddToCollectionModal } from "@/components/AddToCollectionModal";
 import { withUtm, type UnsplashPhoto } from "@/lib/types";
-
-type Membership = {
-  id: string;
-  name: string;
-  imageCount: number;
-  membershipImageId: string | null;
-  previewImages: { thumb: string }[];
-};
+import { useCollectionsStore } from "@/store/collectionsStore";
 
 type PhotoDetailProps = {
   photo: UnsplashPhoto;
@@ -27,56 +20,22 @@ function formatDate(iso: string) {
 }
 
 export function PhotoDetail({ photo }: PhotoDetailProps) {
-  const [memberships, setMemberships] = useState<Membership[]>([]);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [removingId, setRemovingId] = useState<string | null>(null);
-  const [downloading, setDownloading] = useState(false);
-
-  const loadMemberships = useCallback(async () => {
-    const res = await fetch(`/api/photos/${photo.id}/collections?mode=member`);
-    if (!res.ok) return;
-    const data = await res.json();
-    setMemberships(data);
-  }, [photo.id]);
+  const memberships = useCollectionsStore((s) => s.memberships);
+  const modalOpen = useCollectionsStore((s) => s.modalOpen);
+  const removingId = useCollectionsStore((s) => s.removingId);
+  const downloading = useCollectionsStore((s) => s.downloading);
+  const setModalOpen = useCollectionsStore((s) => s.setModalOpen);
+  const fetchMemberships = useCollectionsStore((s) => s.fetchMemberships);
+  const removeFromCollection = useCollectionsStore(
+    (s) => s.removeFromCollection,
+  );
+  const downloadPhoto = useCollectionsStore((s) => s.downloadPhoto);
 
   useEffect(() => {
-    void loadMemberships();
-  }, [loadMemberships]);
+    void fetchMemberships(photo.id);
+  }, [fetchMemberships, photo.id]);
 
-  async function handleDownload() {
-    setDownloading(true);
-    try {
-      const res = await fetch("/api/unsplash/download", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          downloadLocation: photo.links.download_location,
-        }),
-      });
-      const data = await res.json();
-      const url = res.ok && data.url ? data.url : photo.urls.full;
-      window.open(url, "_blank", "noopener,noreferrer");
-    } finally {
-      setDownloading(false);
-    }
-  }
-
-  async function handleRemove(collectionId: string, imageId: string | null) {
-    if (!imageId) return;
-    setRemovingId(collectionId);
-    try {
-      await fetch(`/api/collections/${collectionId}/images/${imageId}`, {
-        method: "DELETE",
-      });
-      await loadMemberships();
-    } finally {
-      setRemovingId(null);
-    }
-  }
-
-  const profileUrl = withUtm(
-    `https://unsplash.com/@${photo.user.username}`,
-  );
+  const profileUrl = withUtm(`https://unsplash.com/@${photo.user.username}`);
 
   return (
     <div className="mx-auto grid max-w-[1350px] gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)] lg:gap-12 lg:px-10">
@@ -114,7 +73,9 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
             >
               {photo.user.name}
             </a>
-            <p className="text-sm text-muted">{formatDate(photo.created_at)}</p>
+            <p className="text-sm text-muted">
+              Published on {formatDate(photo.created_at)}
+            </p>
           </div>
         </div>
 
@@ -122,16 +83,16 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold hover:bg-tile"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-tile"
           >
             <Image src="/Plus.svg" alt="" width={14} height={14} />
             Add to Collection
           </button>
           <button
             type="button"
-            onClick={handleDownload}
+            onClick={() => void downloadPhoto(photo)}
             disabled={downloading}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:brightness-105 disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:brightness-105 disabled:opacity-60"
           >
             <Image
               src="/down-arrow.svg"
@@ -157,7 +118,7 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
               {memberships.map((collection) => (
                 <li
                   key={collection.id}
-                  className="flex items-center gap-3 rounded-xl border border-border p-2"
+                  className="group flex items-center gap-3 rounded-xl border border-border p-2"
                 >
                   <Link
                     href={`/collections/${collection.id}`}
@@ -185,11 +146,19 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
                   </Link>
                   <button
                     type="button"
-                    disabled={removingId === collection.id}
-                    onClick={() =>
-                      handleRemove(collection.id, collection.membershipImageId)
+                    disabled={
+                      removingId === collection.id ||
+                      !collection.membershipImageId
                     }
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-danger hover:bg-red-50 disabled:opacity-50"
+                    onClick={() => {
+                      if (!collection.membershipImageId) return;
+                      void removeFromCollection(
+                        collection.id,
+                        collection.membershipImageId,
+                        photo.id,
+                      );
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-danger opacity-100 hover:bg-red-50 disabled:opacity-50 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <Image src="/Remove.svg" alt="" width={12} height={12} />
                     Remove
@@ -202,7 +171,12 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
 
         <p className="text-xs text-muted">
           Photo by{" "}
-          <a href={profileUrl} className="underline" target="_blank" rel="noreferrer">
+          <a
+            href={profileUrl}
+            className="underline"
+            target="_blank"
+            rel="noreferrer"
+          >
             {photo.user.name}
           </a>{" "}
           on{" "}
@@ -217,14 +191,7 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
         </p>
       </aside>
 
-      <AddToCollectionModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        photo={photo}
-        onAdded={() => {
-          void loadMemberships();
-        }}
-      />
+      <AddToCollectionModal photo={photo} open={modalOpen} />
     </div>
   );
 }

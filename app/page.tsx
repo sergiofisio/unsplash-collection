@@ -7,7 +7,7 @@ export default function HomePage() {
       <DecorativeMosaic />
 
       <div className="relative z-10 mx-auto w-full max-w-xl text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+        <h1 className="gradient-text text-4xl font-extrabold tracking-tight sm:text-5xl">
           Search
         </h1>
         <p className="mt-3 text-base text-muted sm:text-lg">

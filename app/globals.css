@@ -46,3 +46,19 @@ button {
 ::selection {
   background: color-mix(in srgb, var(--primary) 25%, white);
 }
+
+.gradient-text {
+  background: linear-gradient(to right, #f2c593, #8a3282);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.search-hero-band {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #f2c593 35%, white),
+    color-mix(in srgb, #8a3282 18%, white)
+  );
+}

@@ -3,118 +3,58 @@
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import type { CollectionDTO, UnsplashPhoto } from "@/lib/types";
+import type { UnsplashPhoto } from "@/lib/types";
+import { useCollectionsStore } from "@/store/collectionsStore";
 
 type AddToCollectionModalProps = {
   open: boolean;
-  onClose: () => void;
   photo: UnsplashPhoto;
-  onAdded: () => void;
 };
 
 export function AddToCollectionModal({
   open,
-  onClose,
   photo,
-  onAdded,
 }: AddToCollectionModalProps) {
   const [query, setQuery] = useState("");
-  const [collections, setCollections] = useState<CollectionDTO[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [addingId, setAddingId] = useState<string | null>(null);
   const [newName, setNewName] = useState("");
   const [creating, setCreating] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+
+  const collections = useCollectionsStore((s) => s.availableCollections);
+  const loading = useCollectionsStore((s) => s.availableLoading);
+  const addingId = useCollectionsStore((s) => s.addingId);
+  const error = useCollectionsStore((s) => s.error);
+  const setModalOpen = useCollectionsStore((s) => s.setModalOpen);
+  const fetchAvailable = useCollectionsStore((s) => s.fetchAvailable);
+  const addToCollection = useCollectionsStore((s) => s.addToCollection);
+  const createCollection = useCollectionsStore((s) => s.createCollection);
+  const clearError = useCollectionsStore((s) => s.clearError);
 
   useEffect(() => {
     if (!open) return;
-
-    const controller = new AbortController();
-    async function load() {
-      setLoading(true);
-      setError(null);
-      try {
-        const params = new URLSearchParams({ mode: "available" });
-        if (query.trim()) params.set("q", query.trim());
-        const res = await fetch(
-          `/api/photos/${photo.id}/collections?${params}`,
-          { signal: controller.signal },
-        );
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "Failed to load");
-        setCollections(data);
-      } catch (err) {
-        if ((err as Error).name === "AbortError") return;
-        setError(err instanceof Error ? err.message : "Failed to load");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    const timeout = setTimeout(load, 200);
-    return () => {
-      clearTimeout(timeout);
-      controller.abort();
-    };
-  }, [open, photo.id, query]);
+    const timeout = setTimeout(() => {
+      void fetchAvailable(photo.id, query);
+    }, 200);
+    return () => clearTimeout(timeout);
+  }, [open, photo.id, query, fetchAvailable]);
 
   useEffect(() => {
     if (!open) {
       setQuery("");
       setNewName("");
-      setError(null);
+      clearError();
     }
-  }, [open]);
-
-  async function addToCollection(collectionId: string) {
-    setAddingId(collectionId);
-    setError(null);
-    try {
-      const res = await fetch(`/api/collections/${collectionId}/images`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          unsplashId: photo.id,
-          url: photo.urls.regular,
-          thumb: photo.urls.thumb,
-          width: photo.width,
-          height: photo.height,
-          authorName: photo.user.name,
-          authorUsername: photo.user.username,
-          authorImage: photo.user.profile_image?.medium ?? null,
-          publishedAt: photo.created_at,
-          downloadLocation: photo.links.download_location,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Failed to add");
-      setCollections((prev) => prev.filter((c) => c.id !== collectionId));
-      onAdded();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to add");
-    } finally {
-      setAddingId(null);
-    }
-  }
+  }, [open, clearError]);
 
   async function createAndAdd(event: FormEvent) {
     event.preventDefault();
     const name = newName.trim();
     if (!name) return;
     setCreating(true);
-    setError(null);
     try {
-      const createRes = await fetch("/api/collections", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name }),
-      });
-      const created = await createRes.json();
-      if (!createRes.ok) throw new Error(created.error ?? "Failed to create");
-      await addToCollection(created.id);
+      const created = await createCollection(name);
+      if (!created) return;
+      await addToCollection(created.id, photo);
       setNewName("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create");
     } finally {
       setCreating(false);
     }
@@ -128,7 +68,7 @@ export function AddToCollectionModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={onClose}
+          onClick={() => setModalOpen(false)}
         >
           <motion.div
             role="dialog"
@@ -146,7 +86,7 @@ export function AddToCollectionModal({
               </h2>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => setModalOpen(false)}
                 className="rounded-lg px-2 py-1 text-muted hover:bg-tile hover:text-foreground"
                 aria-label="Close"
               >
@@ -189,9 +129,7 @@ export function AddToCollectionModal({
                 </button>
               </form>
 
-              {error ? (
-                <p className="text-sm text-danger">{error}</p>
-              ) : null}
+              {error ? <p className="text-sm text-danger">{error}</p> : null}
 
               <div className="max-h-72 space-y-2 overflow-y-auto">
                 {loading ? (
@@ -229,11 +167,11 @@ export function AddToCollectionModal({
                       <button
                         type="button"
                         disabled={addingId === collection.id}
-                        onClick={() => addToCollection(collection.id)}
+                        onClick={() => void addToCollection(collection.id, photo)}
                         className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-tile disabled:opacity-50"
                       >
                         <Image src="/Plus.svg" alt="" width={12} height={12} />
-                        Add
+                        Add to Collection
                       </button>
                     </div>
                   ))

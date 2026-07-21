@@ -9,7 +9,7 @@ export default async function CollectionsPage() {
   return (
     <div className="mx-auto max-w-[1350px] px-4 py-10 sm:px-6 lg:px-10">
       <div className="mb-10 max-w-2xl">
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h1 className="gradient-text text-3xl font-extrabold tracking-tight sm:text-4xl">
           Collections
         </h1>
         <p className="mt-3 text-muted">
