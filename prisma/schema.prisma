@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Collection {
+  id        String            @id @default(cuid())
+  name      String
+  createdAt DateTime          @default(now())
+  images    CollectionImage[]
+}
+
+model CollectionImage {
+  id              String     @id @default(cuid())
+  collectionId    String
+  unsplashId      String
+  url             String
+  thumb           String
+  width           Int
+  height          Int
+  authorName      String
+  authorUsername  String
+  authorImage     String?
+  publishedAt     String?
+  downloadLocation String?
+  collection      Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, unsplashId])
+}
