@@ -1,4 +1,5 @@
 import { prisma } from "./db";
+import { ensureDatabase } from "./ensure-db";
 import type { CollectionDTO, CollectionImageDTO } from "./types";
 
 function mapImage(image: {
@@ -50,6 +51,7 @@ export function toCollectionDTO(
 }
 
 export async function listCollections() {
+  await ensureDatabase();
   const collections = await prisma.collection.findMany({
     include: {
       images: { orderBy: { id: "asc" }, take: 3 },
@@ -64,6 +66,7 @@ export async function listCollections() {
 }
 
 export async function getCollection(id: string) {
+  await ensureDatabase();
   const collection = await prisma.collection.findUnique({
     where: { id },
     include: {
@@ -79,6 +82,7 @@ export async function getCollection(id: string) {
 }
 
 export async function createCollection(name: string) {
+  await ensureDatabase();
   const collection = await prisma.collection.create({
     data: { name },
     include: { images: true, _count: { select: { images: true } } },
@@ -104,6 +108,7 @@ export async function addImageToCollection(
     downloadLocation?: string | null;
   },
 ) {
+  await ensureDatabase();
   const created = await prisma.collectionImage.create({
     data: {
       collectionId,
@@ -126,12 +131,14 @@ export async function removeImageFromCollection(
   collectionId: string,
   imageId: string,
 ) {
+  await ensureDatabase();
   await prisma.collectionImage.deleteMany({
     where: { id: imageId, collectionId },
   });
 }
 
 export async function getCollectionsForPhoto(unsplashId: string) {
+  await ensureDatabase();
   const collections = await prisma.collection.findMany({
     where: { images: { some: { unsplashId } } },
     include: {
@@ -154,6 +161,7 @@ export async function getCollectionsWithoutPhoto(
   unsplashId: string,
   query?: string,
 ) {
+  await ensureDatabase();
   const collections = await prisma.collection.findMany({
     where: {
       images: { none: { unsplashId } },
