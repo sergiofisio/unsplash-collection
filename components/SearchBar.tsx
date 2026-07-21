@@ -37,10 +37,10 @@ export function SearchBar({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Enter your keywords..."
         aria-label="Search Unsplash images"
-        className={`w-full rounded-full border border-border bg-white text-foreground placeholder:text-muted/70 outline-none transition focus:border-primary/40 focus:ring-2 focus:ring-primary/15 ${
+        className={`w-full rounded-full border border-border bg-white text-foreground placeholder:text-muted outline-none transition focus:border-foreground/25 focus:ring-2 focus:ring-foreground/10 ${
           large
-            ? "h-14 px-6 pr-14 text-base shadow-sm sm:h-16 sm:text-lg"
-            : "h-12 px-5 pr-12 text-sm sm:text-base"
+            ? "h-14 px-6 pr-14 text-body-lg shadow-sm sm:h-16"
+            : "h-12 px-5 pr-12 text-body"
         }`}
       />
       <button

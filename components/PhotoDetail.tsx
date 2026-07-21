@@ -38,7 +38,7 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
   const profileUrl = withUtm(`https://unsplash.com/@${photo.user.username}`);
 
   return (
-    <div className="mx-auto grid max-w-[1350px] gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)] lg:gap-12 lg:px-10">
+    <div className="mx-auto grid max-w-[1350px] gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)] lg:gap-12 lg:px-10">
       <div className="overflow-hidden rounded-2xl bg-tile">
         <Image
           src={photo.urls.regular}
@@ -69,11 +69,11 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
               href={profileUrl}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold hover:underline"
+              className="text-body-lg font-semibold hover:underline"
             >
               {photo.user.name}
             </a>
-            <p className="text-sm text-muted">
+            <p className="text-caption text-muted">
               Published on {formatDate(photo.created_at)}
             </p>
           </div>
@@ -83,7 +83,7 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-tile"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-white px-4 text-body font-medium hover:bg-tile"
           >
             <Image src="/Plus.svg" alt="" width={14} height={14} />
             Add to Collection
@@ -92,39 +92,33 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
             type="button"
             onClick={() => void downloadPhoto(photo)}
             disabled={downloading}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:brightness-105 disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-white px-4 text-body font-medium hover:bg-tile disabled:opacity-60"
           >
-            <Image
-              src="/down-arrow.svg"
-              alt=""
-              width={14}
-              height={14}
-              className="brightness-0 invert"
-            />
+            <Image src="/down-arrow.svg" alt="" width={14} height={14} />
             Download
           </button>
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-muted">
+          <h2 className="mb-3 text-body font-semibold text-foreground">
             Collections
           </h2>
           {memberships.length === 0 ? (
-            <p className="text-sm text-muted">
+            <p className="text-body text-muted">
               This photo is not in any collection yet.
             </p>
           ) : (
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {memberships.map((collection) => (
                 <li
                   key={collection.id}
-                  className="group flex items-center gap-3 rounded-xl border border-border p-2"
+                  className="group flex items-center gap-3 rounded-xl p-2 hover:bg-tile"
                 >
                   <Link
                     href={`/collections/${collection.id}`}
                     className="flex min-w-0 flex-1 items-center gap-3"
                   >
-                    <div className="h-12 w-12 overflow-hidden rounded-lg bg-tile">
+                    <div className="h-12 w-12 overflow-hidden rounded-lg bg-border">
                       {collection.previewImages[0] ? (
                         <Image
                           src={collection.previewImages[0].thumb}
@@ -136,10 +130,10 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
                       ) : null}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold">
+                      <p className="truncate text-body font-semibold">
                         {collection.name}
                       </p>
-                      <p className="text-xs text-muted">
+                      <p className="text-caption text-muted">
                         {collection.imageCount} photos
                       </p>
                     </div>
@@ -158,7 +152,7 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
                         photo.id,
                       );
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-danger opacity-100 hover:bg-red-50 disabled:opacity-50 sm:opacity-0 sm:group-hover:opacity-100"
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-caption font-medium text-muted opacity-100 hover:text-danger disabled:opacity-50 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <Image src="/Remove.svg" alt="" width={12} height={12} />
                     Remove
@@ -169,7 +163,7 @@ export function PhotoDetail({ photo }: PhotoDetailProps) {
           )}
         </div>
 
-        <p className="text-xs text-muted">
+        <p className="text-caption text-muted">
           Photo by{" "}
           <a
             href={profileUrl}

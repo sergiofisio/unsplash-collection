@@ -7,10 +7,8 @@ export default function HomePage() {
       <DecorativeMosaic />
 
       <div className="relative z-10 mx-auto w-full max-w-xl text-center">
-        <h1 className="gradient-text text-4xl font-extrabold tracking-tight sm:text-5xl">
-          Search
-        </h1>
-        <p className="mt-3 text-base text-muted sm:text-lg">
+        <h1 className="text-title text-foreground">Search</h1>
+        <p className="mt-3 text-body-lg font-light text-muted">
           Search high-resolution images from Unsplash
         </p>
         <div className="mt-8">

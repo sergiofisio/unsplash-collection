@@ -30,8 +30,8 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <div>
-      <div className="search-hero-band border-b border-border/60">
-        <div className="mx-auto max-w-[1350px] px-4 py-8 sm:px-6 lg:px-10">
+      <div className="search-hero-band">
+        <div className="mx-auto max-w-[1350px] px-4 py-10 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-2xl">
             <SearchBar initialQuery={query} />
           </div>
@@ -40,43 +40,34 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       <div className="mx-auto max-w-[1350px] px-4 py-8 sm:px-6 lg:px-10">
         {!query ? (
-          <p className="text-center text-muted">
+          <p className="text-center text-body text-muted">
             Enter a keyword and press Enter to search.
           </p>
         ) : error ? (
           <div className="mx-auto max-w-lg rounded-2xl border border-border bg-tile/50 p-6 text-center">
-            <p className="font-medium text-foreground">Could not load images</p>
-            <p className="mt-2 text-sm text-muted">{error}</p>
-            <p className="mt-4 text-xs text-muted">
-              Set{" "}
-              <code className="rounded bg-white px-1">UNSPLASH_ACCESS_KEY</code>{" "}
-              in <code className="rounded bg-white px-1">.env.local</code>.
-            </p>
+            <p className="font-semibold text-foreground">Could not load images</p>
+            <p className="mt-2 text-caption text-muted">{error}</p>
           </div>
         ) : (
           <>
-            <p className="mb-6 text-sm text-muted">
-              Results for{" "}
-              <span className="font-semibold text-foreground">{query}</span>
-            </p>
             <PhotoGrid photos={photos} />
             {totalPages > 1 ? (
               <div className="mt-10 flex justify-center gap-3">
                 {page > 1 ? (
                   <a
                     href={`/search?q=${encodeURIComponent(query)}&page=${page - 1}`}
-                    className="rounded-lg border border-border px-4 py-2 text-sm hover:bg-tile"
+                    className="rounded-lg border border-border px-4 py-2 text-body hover:bg-tile"
                   >
                     Previous
                   </a>
                 ) : null}
-                <span className="flex items-center text-sm text-muted">
+                <span className="flex items-center text-caption text-muted">
                   Page {page} of {totalPages}
                 </span>
                 {page < totalPages ? (
                   <a
                     href={`/search?q=${encodeURIComponent(query)}&page=${page + 1}`}
-                    className="rounded-lg border border-border px-4 py-2 text-sm hover:bg-tile"
+                    className="rounded-lg border border-border px-4 py-2 text-body hover:bg-tile"
                   >
                     Next
                   </a>

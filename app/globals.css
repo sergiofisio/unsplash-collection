@@ -2,13 +2,15 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #101828;
-  --muted: #667085;
-  --border: #e4e7ec;
-  --nav-active: #f2f4f7;
-  --tile: #f2f4f7;
-  --primary: #1570ef;
+  --foreground: #121826;
+  --muted: #6c727f;
+  --border: #e5e7eb;
+  --border-soft: #e5e7ebcc;
+  --nav-active: #e5e7eb;
+  --tile: #e5e7eb;
+  --primary: #121826;
   --danger: #f04438;
+  --surface: #ffffff;
 }
 
 @theme inline {
@@ -16,11 +18,13 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
   --color-nav-active: var(--nav-active);
   --color-tile: var(--tile);
   --color-primary: var(--primary);
   --color-danger: var(--danger);
-  --font-sans: var(--font-manrope);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-be-vietnam);
 }
 
 * {
@@ -30,8 +34,10 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-be-vietnam), system-ui, sans-serif;
   min-height: 100vh;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 a {
@@ -44,7 +50,31 @@ button {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--primary) 25%, white);
+  background: color-mix(in srgb, #8a3282 20%, white);
+}
+
+.text-title {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.text-body {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.text-body-lg {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.text-caption {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
 }
 
 .gradient-text {
@@ -56,9 +86,5 @@ button {
 }
 
 .search-hero-band {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, #f2c593 35%, white),
-    color-mix(in srgb, #8a3282 18%, white)
-  );
+  background: linear-gradient(to right, #f2c593, #8a3282);
 }

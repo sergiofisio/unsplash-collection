@@ -20,28 +20,27 @@ export default async function CollectionDetailPage({
 
   return (
     <div className="mx-auto max-w-[1350px] px-4 py-10 sm:px-6 lg:px-10">
-      <Link
-        href="/collections"
-        className="text-sm font-medium text-muted hover:text-foreground"
-      >
-        ← Back to collections
-      </Link>
-
-      <div className="mt-4 mb-10">
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-          {collection.name}
-        </h1>
-        <p className="mt-2 text-muted">
+      <div className="mb-10 text-center sm:text-left">
+        <h1 className="gradient-text text-title">{collection.name}</h1>
+        <p className="mt-2 text-body text-muted">
           {collection.imageCount}{" "}
           {collection.imageCount === 1 ? "photo" : "photos"}
         </p>
       </div>
 
       {images.length === 0 ? (
-        <p className="text-muted">
-          This collection is empty. Search for photos and add them from the
-          image page.
-        </p>
+        <div className="rounded-2xl border border-border bg-tile/40 px-6 py-16 text-center">
+          <p className="text-body text-muted">
+            This collection is empty. Search for photos and add them from the
+            image page.
+          </p>
+          <Link
+            href="/"
+            className="mt-4 inline-block text-body font-semibold text-foreground underline"
+          >
+            Go search
+          </Link>
+        </div>
       ) : (
         <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
           {images.map((image) => (
